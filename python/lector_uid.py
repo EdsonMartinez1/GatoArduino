@@ -1,9 +1,15 @@
 import serial
+import time
 
-arduino = serial.Serial('COM3', 9600)   # Cambia COM3 si tu Arduino usa otro puerto
+def obtener_uid():
+    print("Pasa la tarjeta para jugar...")
 
-while True:
-    linea = arduino.readline().decode().strip()
-    if linea.startswith("UID:"):
-        uid = linea[4:]
-        print("Tarjeta detectada:", uid)
+    arduino = serial.Serial("COM6", 9600, timeout=1)
+    time.sleep(2)  # Esperar que Arduino inicialice
+
+    while True:
+        linea = arduino.readline().decode(errors="ignore").strip()
+
+        if linea.startswith("UID:"):
+            uid = linea[4:]
+            return uid.upper()
